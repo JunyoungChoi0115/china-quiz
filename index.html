@@ -667,6 +667,13 @@
     return arr;
   }
 
+  // 보기 순서를 섞고 정답 번호도 새 위치로 맞춘다
+  function shuffleOptions(item){
+    const right = item.options[item.answer];
+    const options = shuffle(item.options);
+    return { ...item, options, answer: options.indexOf(right) };
+  }
+
   // 화면(패널)을 부드럽게 전환
   function fadeSwap(hideEl, showEl, midCallback){
     hideEl.classList.add('fade-out');
@@ -697,7 +704,7 @@
     footerHint.style.display = 'block';
     topProgress.style.display = 'block';
 
-    sessionQuestions = shuffle(list);
+    sessionQuestions = shuffle(list).map(shuffleOptions);
     TOTAL = sessionQuestions.length;
     current = 0;
     score = 0;
